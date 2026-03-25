@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "团财业务成功案例数据结构",
+  "description": "用于标准化录入团财业务成功案例的数据格式",
+  "type": "object",
+  "required": [
+    "case_id",
+    "product_name",
+    "industry",
+    "institution",
+    "success_date",
+    "highlights",
+    "sales_strategy"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "description": "案例唯一标识，格式：[地区代码]-[年份]-[月份]-[序号]",
+      "pattern": "^[A-Z]{2}-\\d{4}-\\d{2}-\\d{3}$",
+      "examples": ["GZ-2024-05-001", "SZ-2024-03-015", "SH-2024-06-008"]
+    },
+    "product_name": {
+      "type": "string",
+      "description": "产品名称，必须与标准产品库一致",
+      "enum": [
+        "小微企业保",
+        "雇主安心保",
+        "财产一切险",
+        "公众责任险",
+        "产品责任险",
+        "物流责任险",
+        "建筑工程一切险"
+      ]
+    },
+    "industry": {
+      "type": "string",
+      "description": "所属行业，使用标准行业分类",
+      "enum": [
+        "机械加工制造",
+        "电子制造",
+        "化工制造",
+        "食品加工",
+        "餐饮服务业",
+        "仓储物流业",
+        "建筑施工",
+        "零售业",
+        "酒店业",
+        "教育服务",
+        "办公服务",
+        "其他"
+      ]
+    },
+    "institution": {
+      "type": "string",
+      "description": "机构名称，格式：XX分公司 - XX中支",
+      "pattern": "^[\\u4e00-\\u9fa5]+分公司\\s*[-\\s]*\\s*[\\u4e00-\\u9fa5]+中支$",
+      "examples": ["江苏分公司 - 苏州中支", "广东分公司 - 深圳中支"]
+    },
+    "success_date": {
+      "type": "string",
+      "description": "成功时间，格式：YYYY-MM",
+      "pattern": "^\\d{4}-\\d{2}$",
+      "examples": ["2024-05", "2024-03"]
+    },
+    "policy_environment": {
+      "type": "string",
+      "description": "当地政策环境、监管要求或行业背景"
+    },
+    "product_combination": {
+      "type": "string",
+      "description": "产品组合，包含主险和附加险",
+      "examples": ["雇主安心保 + 24小时意外扩展 + 职业病扩展", "小微企业保（标准版） + 食品饮料责任险扩展"]
+    },
+    "highlights": {
+      "type": "string",
+      "description": "核心亮点，一句话总结（不超过50字）",
+      "maxLength": 50,
+      "examples": ["结合当地安监局政策，切入制造业雇主责任险", "聚焦食品安全和顾客意外，打造餐饮业专属保障方案"]
+    },
+    "customer_profile": {
+      "type": "object",
+      "description": "客户画像",
+      "properties": {
+        "company_type": {
+          "type": "string",
+          "description": "客户类型（脱敏）",
+          "examples": ["某大型机械加工企业", "某连锁餐饮企业"]
+        },
+        "scale": {
+          "type": "string",
+          "description": "企业规模（人数/营收）",
+          "examples": ["员工200人，年营收8000万", "5家门店，员工80人，年营收3000万"]
+        },
+        "risk_points": {
+          "type": "string",
+          "description": "客户主要风险点",
+          "examples": ["机械操作风险高、历史工伤记录较多", "厨房火灾风险、顾客滑倒摔伤、食品安全投诉"]
+        }
+      }
+    },
+    "sales_strategy": {
+      "type": "object",
+      "required": ["customer_pain_points", "entry_talk", "key_actions"],
+      "description": "销售策略",
+      "properties": {
+        "customer_pain_points": {
+          "type": "string",
+          "description": "客户痛点",
+          "examples": ["客户近年发生3起工伤事故，赔付总额超50万，工伤成本压力大；安监部门要求整改，否则可能面临停产处罚"]
+        },
+        "entry_talk": {
+          "type": "string",
+          "description": "切入话术/策略",
+          "examples": ["从苏州安监局政策切入，强调雇主安心保不仅转移风险，还能配套风控服务，降低事故发生率，满足监管要求。演示了同行业企业的赔付数据，证明投保后事故率降低40%"]
+        },
+        "key_actions": {
+          "type": "string",
+          "description": "促单关键动作",
+          "examples": ["1) 协同风控人员上门进行查勘，出具风险防范报告；2) 提供免费的安全培训课程；3) 承诺快速理赔通道，24小时响应"]
+        }
+      }
+    },
+    "results": {
+      "type": "object",
+      "description": "业务结果",
+      "properties": {
+        "premium": {
+          "type": "string",
+          "description": "保费（脱敏）",
+          "examples": ["年保费15万元", "年保费8万元（5家门店打包投保）"]
+        },
+        "coverage": {
+          "type": "string",
+          "description": "保障范围",
+          "examples": ["200人，每人保额50万，医疗费用5万/人", "财产险100万/店，雇主责任险10万/人，公众责任险100万/店"]
+        },
+        "value_created": {
+          "type": "string",
+          "description": "为客户创造的价值",
+          "examples": ["客户享受年度免费风控服务2次，半年内未发生工伤事故，续保意愿强烈", "客户获得年度免费消防检查服务，门店安全评级提升，续保率100%"]
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "description": "机构联系人（内部交流用）",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "联系人姓名（脱敏）",
+          "pattern": "^[\\u4e00-\\u9fa5]{1,2}[Xx]{1,2}$",
+          "examples": ["张XX", "李XX"]
+        },
+        "position": {
+          "type": "string",
+          "description": "职位",
+          "examples": ["团财企划岗", "团财客户经理", "物流险专家"]
+        },
+        "contact_info": {
+          "type": "string",
+          "description": "联系方式（企业微信/内线）",
+          "examples": ["企业微信：zhangxx（苏州中支）", "企业微信：lixiaoli（深圳中支）"]
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "case_id": "GZ-2024-05-001",
+      "product_name": "雇主安心保",
+      "industry": "机械加工制造",
+      "institution": "江苏分公司 - 苏州中支",
+      "success_date": "2024-05",
+      "policy_environment": "苏州市发布《关于进一步加强企业安全生产责任保险工作的通知》，明确要求制造业企业投保雇主责任险",
+      "product_combination": "雇主安心保 + 24小时意外扩展 + 职业病扩展",
+      "highlights": "结合当地安监局政策，切入制造业雇主责任险",
+      "customer_profile": {
+        "company_type": "某大型机械加工企业",
+        "scale": "员工200人，年营收8000万",
+        "risk_points": "机械操作风险高、历史工伤记录较多"
+      },
+      "sales_strategy": {
+        "customer_pain_points": "客户近年发生3起工伤事故，赔付总额超50万，工伤成本压力大；安监部门要求整改，否则可能面临停产处罚",
+        "entry_talk": "从苏州安监局政策切入，强调雇主安心保不仅转移风险，还能配套风控服务，降低事故发生率，满足监管要求。演示了同行业企业的赔付数据，证明投保后事故率降低40%",
+        "key_actions": "1) 协同风控人员上门进行查勘，出具风险防范报告；2) 提供免费的安全培训课程；3) 承诺快速理赔通道，24小时响应"
+      },
+      "results": {
+        "premium": "年保费15万元",
+        "coverage": "200人，每人保额50万，医疗费用5万/人",
+        "value_created": "客户享受年度免费风控服务2次，半年内未发生工伤事故，续保意愿强烈"
+      },
+      "contact": {
+        "name": "张XX",
+        "position": "团财企划岗",
+        "contact_info": "企业微信：zhangxx（苏州中支）"
+      }
+    }
+  ]
+}
